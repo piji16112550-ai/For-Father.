@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สุขสันต์วันพ่อ</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mali,sans-serif;color:#6b3a0f;background:linear-gradient(160deg,#fff6d6,#ffd98a 55%,#ffab66) fixed;min-height:100vh;text-align:center;overflow-x:hidden}
+#cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px}
+#house{width:240px;margin-top:10px}
+.roof{width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:100px solid #c2540a}
+.wall{position:relative;width:200px;height:170px;margin:auto;background:#ffe9a8;border-radius:0 0 8px 8px;box-shadow:0 12px 25px #a5500040}
+.frame{position:absolute;bottom:0;left:62px;width:76px;height:115px;background:#fff3b0;border-radius:38px 38px 0 0;perspective:500px;font-size:32px;line-height:115px}
+#door{position:absolute;inset:0;width:100%;background:#e8730c;border:0;border-radius:38px 38px 0 0;cursor:pointer;transform-origin:left;transition:transform 1s}
+#door::after{content:"";position:absolute;right:10px;top:60px;width:10px;height:10px;border-radius:50%;background:#ffe066}
+#door.open{transform:rotateY(-105deg)}
+.win{position:absolute;top:35px;width:36px;height:36px;border:4px solid #c2540a;border-radius:6px;background:#ffc94d}
+main{display:none;max-width:480px;margin:auto;padding:40px 20px}
+.show{animation:up 1s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+h1{font-size:34px;color:#c2540a;margin-bottom:28px}
+figure{background:#fffdf7;padding:12px 12px 28px;border-radius:8px;box-shadow:0 10px 25px #a5500033;margin-bottom:32px;transform:rotate(-3deg)}
+figure.two{transform:rotate(3deg)}
+img{width:100%;display:block;border-radius:4px}
+p.card{background:#fffdf7cc;border-radius:20px;padding:22px;font-size:19px;line-height:1.9;margin-bottom:32px}
+.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block;margin:8px 0 32px}
+.heart{position:fixed;bottom:-40px;font-size:24px;pointer-events:none;animation:fly 6s linear forwards}
+@keyframes fly{to{transform:translateY(-115vh);opacity:0}}
+</style>
+</head>
+<body>
+<div id="cover">
+  <h1>มีคนรออยู่ที่บ้านนะ</h1>
+  <div id="house">
+    <div class="roof"></div>
+    <div class="wall">
+      <span class="win" style="left:14px"></span>
+      <span class="win" style="right:14px"></span>
+      <div class="frame">🧡<button id="door" aria-label="เปิดประตูบ้าน"></button></div>
+    </div>
+  </div>
+  <div>แตะประตูเพื่อเข้าบ้าน</div>
+</div>
+
+<main id="main">
+  <h1 class="show">สุขสันต์วันพ่อ 🧡</h1>
+  <div>🎵 ถ้าเพลงยังไม่ดัง กด ▶ ตรงนี้นะ</div>
+  <iframe id="yt" class="player" title="เพลงประกอบ" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figure class="show" style="animation-delay:.4s"><img src="IMG_3674.jpeg" alt="รูปที่ 1"></figure>
+  <p class="card show" style="animation-delay:.8s">สุขสันต์วันพ่อนะจ๊ะ ขอบคุณที่เสียสละมามากมาย ขอบคุณที่ถึงแม้ชีวิตไม่เป็นดั่งฝันก็ไม่ยอมแพ้ ก็อดทนใช้ชีวิตเพื่อคนอื่นมาตลอด</p>
+  <figure class="two show" style="animation-delay:1.2s"><img src="IMG_9121.jpeg" alt="รูปที่ 2"></figure>
+  <p class="card show" style="animation-delay:1.6s">ขอให้ยูร่ำๆ รวยๆ แล้วเอาเงินมาให้ไอให้หมด ไอขี้เกียจทำงาน<br>สุ้ต่อไปฟาเท้อ🫃🏼</p>
+</main>
+
+<script>
+const door = document.getElementById('door');
+door.onclick = () => {
+  door.disabled = true;
+  door.classList.add('open');
+  document.getElementById('yt').src = 'https://www.youtube.com/embed/yL0LeMCopAo?autoplay=1&playsinline=1';
+  setTimeout(() => {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    window.scrollTo(0, 0);
+  }, 1200);
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['🧡','💛','✨'][Math.floor(Math.random()*3)];
+    h.style.left = Math.random()*92 + 'vw';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 600);
+};
+</script>
+</body>
+</html>
